@@ -27,6 +27,7 @@ Imports:
     nat (>= 1.9.2.9000),
     checkmate,
     nat.templatebrains,
+    nat.utils (>= 0.6.1.9000),
     tibble,
     memoise,
     pbapply,
@@ -69,6 +70,7 @@ Remotes:
     natverse/nat,
     natverse/neuprintr,
     natverse/nat.templatebrains,
+    natverse/nat.utils,
     natverse/fafbseg,
     natverse/nat.jrcbrains
 Language: en-GB
