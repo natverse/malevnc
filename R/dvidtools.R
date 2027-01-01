@@ -75,7 +75,7 @@ dvid_tools_version <- function() {
 #'   package. Default none will not install.
 #' @description \code{install_dvid_tools} installs the python dvid_tools module
 install_dvid_tools <- function(pyinstall='none') {
-  fafbseg:::check_package_available('reticulate')
+  check_package_available('reticulate')
   fafbseg::simple_python(pyinstall=pyinstall,
     pkgs = 'git+https://github.com/flyconnectome/dvid_tools@master')
 }

@@ -15,6 +15,18 @@ test_that("coerce_integerish_clio_fields works", {
   expect_s3_class(out$bodyid, "integer64")
   expect_s3_class(out$group, "integer64")
   expect_type(out$class, "character")
+
+  coerce <- function(x)
+    coerce_integerish_clio_fields(data.frame(id = x), types = c(id = "integer"))$id
+  bigid <- "720575940621039145"
+  expect_identical(as.character(coerce(c(bigid, "", NA))), c(bigid, NA, NA))
+  expect_identical(as.character(coerce(c(1e5, 3e9))), c("100000", "3000000000"))
+  expect_identical(as.character(coerce(factor(c("456", "123")))), c("456", "123"))
+  expect_identical(as.character(coerce(c(TRUE, NA))), c("1", NA))
+  # leave the whole column alone when any value would change
+  for (x in list(c("123", "9223372036854775808"), c("123", "DNp01"), c(1, 1.5),
+                 c(1, 2^60)))
+    expect_identical(coerce(x), x)
 })
 
 test_that("manc_body_annotations works", {

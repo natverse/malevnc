@@ -337,7 +337,7 @@ manc_annotate_body <- function(x, test=FALSE, version=NULL,
                                dry_run=TRUE, ...) {
   query=parse_query(query, version=version)
   dataset=getOption('malevnc.dataset', default = 'VNC')
-  fafbseg:::check_package_available('purrr')
+  check_package_available('purrr')
   if(!is.character(x)) {
     if(is.data.frame(x)) {
       cf=clio_fields()
@@ -460,14 +460,15 @@ coerce_integerish_clio_fields <- function(x, fields = NULL, types = NULL) {
     if (is.numeric(xi) && !is.integer(xi) &&
         !isTRUE(all(xi == floor(xi), na.rm = TRUE))) next
 
-    xic <- suppressWarnings(fafbseg:::id2char(xi))
+    if (is.logical(xi)) xi <- as.integer(xi)
+    xic <- suppressWarnings(as.character(nat.utils::id2int64(xi)))
     had_input <- if (is.character(xi) || is.factor(xi)) {
       xch <- as.character(xi)
       !is.na(xch) & nzchar(xch)
     } else {
       !is.na(xi)
     }
-    # id2char -> NA means integer64 overflow: don't coerce.
+    # NA means this isn't an id or can't be exact as integer64: don't coerce.
     if (any(had_input & is.na(xic))) next
     if (all(grepl('^-?[0-9]+$', xic[had_input]))) {
       x[[nm]] <- bit64::as.integer64(xic)
