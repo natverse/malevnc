@@ -15,7 +15,7 @@ jobs:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
       R_REMOTES_NO_ERRORS_FROM_WARNINGS: true
-      RETICULATE_MINICONDA_PYTHON_VERSION: 3.8
+      RETICULATE_MINICONDA_PYTHON_VERSION: "3.12"
       RGL_USE_NULL: true
       _R_CHECK_DONTTEST_EXAMPLES_: FALSE
       _R_CHECK_CRAN_INCOMING_REMOTE_: false
@@ -26,7 +26,7 @@ jobs:
       MALEVNC_DATASET: VNC
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
       - uses: r-lib/actions/setup-r@v2
         with:
@@ -55,7 +55,7 @@ jobs:
 
       - name: Upload test results
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: coverage-test-failures
           path: ${{ runner.temp }}/package
