@@ -202,6 +202,6 @@ manc_node_chain <- function(root=getOption('malevnc.rootnode'), head=NULL) {
 
 # If we want to use drvid
 manc_dv_conn <- function(node='neutu', ...) {
-  fafbseg:::check_package_available('drvid')
+  check_package_available('drvid', repo = 'natverse/drvid')
   drvid::dv_conn(server = manc_server(),node = manc_nodespec(node), ...)
 }

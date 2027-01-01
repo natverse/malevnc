@@ -1,9 +1,5 @@
-check_package_available <- function(pkg) {
-  if(!requireNamespace(pkg, quietly = TRUE)) {
-    stop("Please install suggested package: ", pkg)
-  }
-}
-
+#' @importFrom nat.utils check_package_available
+NULL
 
 #' Status report for the malevnc package
 #'

@@ -337,7 +337,7 @@ manc_annotate_body <- function(x, test=FALSE, version=NULL,
                                dry_run=TRUE, ...) {
   query=parse_query(query, version=version)
   dataset=getOption('malevnc.dataset', default = 'VNC')
-  fafbseg:::check_package_available('purrr')
+  check_package_available('purrr')
   if(!is.character(x)) {
     if(is.data.frame(x)) {
       cf=clio_fields()
