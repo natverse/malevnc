@@ -1,7 +1,21 @@
 # Changelog
 
-## malevnc (development version)
+## malevnc 0.4.1
 
+- [`manc_dvid_node()`](https://natverse.org/malevnc/reference/manc_dvid_node.md)
+  now finds the neuPrint node when the `malevnc.dataset` option includes
+  a version, e.g. `"male-cns:v0.13"`.
+- Information about DVID nodes is now cached separately for each server.
+  Switching between datasets with the same root node on different
+  servers could use the wrong information and then fail.
+- [`manc_annotate_body()`](https://natverse.org/malevnc/reference/manc_annotate_body.md)
+  now passes on `dry_run` when it splits a large update into chunks.
+  Each chunk used the default (`TRUE`) whatever you asked for.
+- [`manc_mutations()`](https://natverse.org/malevnc/reference/manc_mutations.md)
+  now uses `include_first` and `bigcols` when given more than one node,
+  and
+  [`manc_islatest()`](https://natverse.org/malevnc/reference/manc_islatest.md)
+  passes on its extra arguments.
 - ids are now converted by the shared functions in nat.utils.
 
 ## malevnc 0.4.0

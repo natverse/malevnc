@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">malevnc</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,8 +34,15 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="malevnc-development-version">malevnc (development version)<a class="anchor" aria-label="anchor" href="#malevnc-development-version"></a></h2>
-<ul><li>ids are now converted by the shared functions in nat.utils.</li>
+<h2 class="pkg-version" data-toc-text="0.4.1" id="malevnc-041">malevnc 0.4.1<a class="anchor" aria-label="anchor" href="#malevnc-041"></a></h2>
+<ul><li>
+<code><a href="../reference/manc_dvid_node.html">manc_dvid_node()</a></code> now finds the neuPrint node when the <code>malevnc.dataset</code> option includes a version, e.g. <code>"male-cns:v0.13"</code>.</li>
+<li>Information about DVID nodes is now cached separately for each server. Switching between datasets with the same root node on different servers could use the wrong information and then fail.</li>
+<li>
+<code><a href="../reference/manc_annotate_body.html">manc_annotate_body()</a></code> now passes on <code>dry_run</code> when it splits a large update into chunks. Each chunk used the default (<code>TRUE</code>) whatever you asked for.</li>
+<li>
+<code><a href="../reference/manc_mutations.html">manc_mutations()</a></code> now uses <code>include_first</code> and <code>bigcols</code> when given more than one node, and <code><a href="../reference/manc_islatest.html">manc_islatest()</a></code> passes on its extra arguments.</li>
+<li>ids are now converted by the shared functions in nat.utils.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.0" id="malevnc-040">malevnc 0.4.0<a class="anchor" aria-label="anchor" href="#malevnc-040"></a></h2>
