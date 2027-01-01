@@ -11,7 +11,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/natverse/malevnc/blob/v0.4.1/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/natverse/malevnc/blob/master/DESCRIPTION)
 
 Jefferis G, Krzeminski D (2027). *malevnc: Support for Working with
 Janelia FlyEM Male VNC Dataset*. R package version 0.4.1,
