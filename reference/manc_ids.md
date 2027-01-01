@@ -91,6 +91,9 @@ dns=manc_ids("/type:DN.+")
 # note that each field of the neuron must prefixed with "n."
 bignogroupids <-
   manc_ids("where:NOT exists(n.group) AND n.synweight>5000 AND n.class CONTAINS 'neuron'")
+#> Warning: Translating `exists(n.property)` to `n.property IS NOT NULL` in cypher query.
+#> Please update your code as recent Neo4j versions no longer support exists().
+#> This warning is displayed at most once an hour.
 if (FALSE) { # \dontrun{
 # Finally you can use the same queries wherever you specify body ids
 # NB if you want to be sure that regular neuprintr functions target

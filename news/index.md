@@ -2,6 +2,8 @@
 
 ## malevnc (development version)
 
+- ids are now converted by the shared functions in nat.utils.
+
 ## malevnc 0.4.0
 
 **Breaking change** to

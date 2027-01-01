@@ -36,7 +36,7 @@ manc_user_annotations(
 
   Whether to simplify lists to vectors (and data frames where
   appropriate). Default `TRUE`, see
-  `jsonlite::`[`fromJSON`](https://jeroen.r-universe.dev/jsonlite/reference/fromJSON.html)
+  `jsonlite::`[`fromJSON`](https://rdrr.io/pkg/jsonlite/man/fromJSON.html)
   for details.
 
 - neuprint_connection:
